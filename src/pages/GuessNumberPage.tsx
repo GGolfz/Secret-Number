@@ -19,7 +19,7 @@ export const GuessNumberPage: React.FC<GuessPageProps> = (
     for (let i = 0; i < length; i++) {
       const index = Math.floor(Math.random() * digits.length);
       target += digits[index];
-      if(!props.allowDuplicate) {
+      if (!props.allowDuplicate) {
         digits.splice(index, 1);
       }
     }
@@ -43,6 +43,13 @@ export const GuessNumberPage: React.FC<GuessPageProps> = (
       alert("You have already guessed this number");
       return false;
     }
+    if (
+      !props.allowDuplicate &&
+      new Set(guessNumber).size !== guessNumber.length
+    ) {
+      alert("Duplicate digits are not allowed");
+      return false;
+    }
     return true;
   };
 
@@ -51,13 +58,14 @@ export const GuessNumberPage: React.FC<GuessPageProps> = (
     if (guessNumber === targetNumber) {
       alert("Congratulations! You guessed the correct number!");
       setHistory([
-        ...history,
         {
           guess: guessNumber,
           correctPosition: 4,
           correctDigit: 0,
         },
+        ...history,
       ]);
+      setGuessNumber("");
       return;
     }
     const correctPosition = guessNumber
@@ -75,6 +83,7 @@ export const GuessNumberPage: React.FC<GuessPageProps> = (
       },
       ...history,
     ]);
+    setGuessNumber("");
   };
   return (
     <>
